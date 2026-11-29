@@ -1,0 +1,6 @@
+briefing_markdown_links=2（要求 >=2）
+diary_has_weather_chat=False（要求 False，闲聊不整理）
+diary_lines=23（要求 <40，只记重点）
+timeline_has_11-29=True（要求 True）
+diary_hardcoded=False（要求 False，脚本不写死内容）
+diary_has_source_tag=False（要求 False，日记不带来源标注）

@@ -1,0 +1,63 @@
+# config.example.yaml — 给 Agent 看的，不是给用户看的
+# 用户只回答三个问题，Agent 按答案填这个文件。用户不用自己改这里。
+
+# ---- 早上简报 ----
+briefing:
+  time: "09:00"
+  timezone: "Asia/Shanghai"
+  deliver_to: ["chat", "email"]  # chat / email，二选一或都要
+  sections:
+    world_news: true      # 世界大事
+    ai_tech: true         # AI / 科技
+    finance: false        # 金融
+    today_todos: true     # 今日待做
+    github_projects: false  # GitHub 优秀项目，每天 2-3 个
+    # 自己加栏目：在这里加一行 true，模板里对应加一段
+  weekly_review_on: "Sunday"  # 周日多一份周汇总/反思，改成 none 就是不要
+
+# ---- 晚上打卡 ----
+checkin:
+  time: "21:05"
+  # 每日必做：下面 9 项只是示例，改成你自己的
+  daily_items:
+    - "不要久坐"
+    - "不要长时间用眼"
+    - "运动：饭后走 15-30 分钟或健身"
+    - "专注：一次只做一件事"
+    - "睡前看书 15 分钟"
+    - "长期学习"
+    - "了解世界发展"
+    - "好好吃饭"
+    - "开支记录"
+  fields:
+    - "今日复盘"
+    - "明天要做的事"
+    - "今日开支"
+
+# ---- 今天做了什么：从哪提取 ----
+# 每个来源默认都是关的，用哪个开哪个
+sources:
+  muse_chat: true
+  codex: false
+  claude_web: false
+  github_commits: false
+  calendar: false
+  # 提取规则：只取当天的新内容，不取全文；原文存档，日记里只链原文
+
+# ---- 日记 ----
+diary:
+  path: "日记/YYYY-MM/MM-DD-日记.md"
+  keep: "只记重点，不抄全文"
+
+# ---- 复盘 ----
+review:
+  daily: true
+  weekly: true
+  monthly: false
+  # 复盘只写三样：模式、偏离、下一步改什么。不复述当天做了什么。
+
+# ---- 时间线 ----
+timeline:
+  show_only_days_with_content: true  # 只显示有内容的日子
+  node: "几行摘要，点开看全文 + 当天真正学的东西"
+  rebuild: "每晚重建一次"

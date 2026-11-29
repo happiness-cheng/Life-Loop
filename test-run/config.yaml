@@ -1,0 +1,21 @@
+# 测试用户：回答了 Agent 三个问题后的配置，Agent 填的，用户没动手
+briefing:
+  time: "09:00"
+  sections:
+    world_news: true
+    ai_tech: true
+    finance: false
+    today_todos: true
+    github_projects: true
+sources:
+  muse_chat: true
+  github_commits: true
+  codex: true
+  calendar: false
+checkin:
+  daily_items:
+    - "不要久坐"
+    - "运动 30 分钟"
+    - "睡前看书 15 分钟"
+review:
+  daily: true
